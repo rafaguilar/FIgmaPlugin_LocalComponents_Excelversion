@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Google Sheets Component Generator - Template Version</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px;
+      background: #ffffff;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+    
+    .version-badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    
+    .setup-section {
+      background: #f8f9fa;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #18a0fb;
+    }
+    
+    .setup-section h3 {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #18a0fb;
+    }
+    
+    .setup-section ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    
+    .setup-section li {
+      margin-bottom: 6px;
+    }
+    
+    .update-notice {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      border-left: 4px solid #f39c12;
+    }
+    
+    .update-notice h4 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      color: #856404;
+      font-weight: 600;
+    }
+    
+    .update-notice ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+    }
+    
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #333;
+    }
+    
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #18a0fb;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 12px;
+      background: #18a0fb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    
+    .button:hover:not(:disabled) {
+      background: #1592e6;
+    }
+    
+    .button:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+    
+    .button.secondary {
+      background: #f8f9fa;
+      color: #495057;
+      border: 1px solid #dee2e6;
+    }
+    
+    .button.validate {
+      background: #6f42c1;
+      margin-bottom: 16px;
+    }
+    
+    .button.validate:hover:not(:disabled) {
+      background: #5a359c;
+    }
+    
+    .button.test {
+      background: #6c757d;
+      margin-bottom: 16px;
+    }
+    
+    .status {
+      padding: 12px;
+      margin: 16px 0;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+      border-left: 4px solid;
+    }
+    
+    .status.info {
+      background: #e3f2fd;
+      color: #1976d2;
+      border-left-color: #2196f3;
+    }
+    
+    .status.success {
+      background: #e8f5e8;
+      color: #2e7d32;
+      border-left-color: #4caf50;
+    }
+    
+    .status.error {
+      background: #ffebee;
+      color: #c62828;
+      border-left-color: #f44336;
+    }
+    
+    .status.warning {
+      background: #fff3e0;
+      color: #ef6c00;
+      border-left-color: #ff9800;
+    }
+    
+    .help-text {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .component-validation {
+      display: none;
+      margin: 16px 0;
+      padding: 12px;
+      border-radius: 6px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+    }
+    
+    .component-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+    
+    .component-list li {
+      padding: 4px 0;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .component-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    
+    .component-list.found li::before {
+      background: #28a745;
+    }
+    
+    .component-list.missing li::before {
+      background: #dc3545;
+    }
+    
+    .tabs {
+      display: flex;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #dee2e6;
+    }
+    
+    .tab {
+      flex: 1;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .tab.active {
+      border-bottom-color: #18a0fb;
+      color: #18a0fb;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .column-mapping {
+      background: #f1f3f4;
+      padding: 12px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 11px;
+    }
+    
+    .column-mapping h5 {
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      color: #333;
+    }
+    
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    
+    .mapping-item {
+      padding: 2px 0;
+    }
+    
+    .mapping-item.file-naming {
+      color: #1976d2;
+      font-weight: 500;
+    }
+    
+    .mapping-item.component {
+      color: #d32f2f;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Excel Component Generator</h1>
+    <div class="version-badge">Excel Version v1 - Local File Upload</div>
+    
+    <div class="update-notice">
+      <h4>🆕 Excel Version Features:</h4>
+      <ul>
+        <li><strong>No API key required</strong> - upload Excel files directly</li>
+        <li><strong>Works offline</strong> - no internet connection needed</li>
+        <li><strong>Upload each time</strong> - manual file selection workflow</li>
+        <li><strong>Same component structure</strong> - columns A-M mapping</li>
+      </ul>
+    </div>
+    
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('setup')">Setup</div>
+      <div class="tab" onclick="switchTab('help')">Help</div>
+    </div>
+    
+    <!-- Setup Tab -->
+    <div class="tab-content active" id="setup-tab">
+      <div class="setup-section">
+        <h3>📋 Quick Setup Required</h3>
+        <ol>
+          <li><strong>Copy your components</strong> to this Figma file (including Email)</li>
+          <li><strong>Name them consistently</strong> (see expected names below)</li>
+          <li><strong>Click "Validate Components"</strong> to check setup</li>
+          <li><strong>Upload your Excel file</strong></li>
+          <li><strong>Generate your template!</strong></li>
+        </ol>
+      </div>
+      
+      <button class="button validate" onclick="validateComponents()">
+        🔍 Validate Components Setup
+      </button>
+      
+      <div class="component-validation" id="componentValidation">
+        <h4 style="margin: 0 0 8px 0; font-size: 13px;">Component Status:</h4>
+        
+        <div id="foundComponents" style="display: none;">
+          <p style="margin: 4px 0; font-size: 12px; color: #28a745; font-weight: 500;">✅ Found Components:</p>
+          <ul class="component-list found" id="foundList"></ul>
+        </div>
+        
+        <div id="missingComponents" style="display: none;">
+          <p style="margin: 4px 0; font-size: 12px; color: #dc3545; font-weight: 500;">❌ Missing Components:</p>
+          <ul class="component-list missing" id="missingList"></ul>
+          <p style="font-size: 11px; color: #666; margin-top: 8px;">
+            Copy these components to your file and try validation again.
+          </p>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="excelFile">Excel File (.xlsx):</label>
+        <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="handleFileSelect(event)">
+        <div class="help-text">Upload your Excel file with component data (columns A-M)</div>
+      </div>
+      
+      <div id="fileInfo" class="status info" style="display: none;">
+        <span id="fileDetails"></span>
+      </div>
+      
+      <div class="status" id="status"></div>
+      
+      <div class="loading" id="loading">
+        <div>Processing...</div>
+      </div>
+      
+      <button class="button" id="generateBtn" onclick="startGeneration()" disabled>
+        Generate Pages from Excel
+      </button>
+      
+      <button class="button secondary" style="background: #dc3545; color: white; border: none; margin-top: 20px;" onclick="deleteMasterTemplate()">
+        🗑️ Delete "MASTER TEMPLATES" Page
+      </button>
+      
+      <button class="button secondary" onclick="cancel()">
+        Cancel
+      </button>
+    </div>
+    
+    <!-- Help Tab -->
+    <div class="tab-content" id="help-tab">
+      <div class="setup-section">
+        <h3>🎯 How This Excel Version Works</h3>
+        <p style="font-size: 12px; margin: 0;">
+          Upload Excel files directly - no API keys or internet connection required. 
+          Creates one organized page per row with selected components.
+        </p>
+      </div>
+      
+      <div class="column-mapping">
+        <h5>📋 Updated Column Mapping:</h5>
+        <div class="mapping-grid">
+          <div class="mapping-item file-naming">A - Account (naming)</div>
+          <div class="mapping-item file-naming">B - Trigger (naming)</div>
+          <div class="mapping-item file-naming">C - Key Message (naming)</div>
+          <div class="mapping-item file-naming">D - Dates (naming)</div>
+          <div class="mapping-item component">E - Email (component)</div>
+          <div class="mapping-item component">F - Push (component)</div>
+          <div class="mapping-item component">G - Ring En Route (component)</div>
+          <div class="mapping-item component">H - Ring Message Hub (component)</div>
+          <div class="mapping-item component">I - Uber Interstitial (component)</div>
+          <div class="mapping-item component">J - Landing Page (component)</div>
+          <div class="mapping-item component">K - Meta (component)</div>
+          <div class="mapping-item component">L - YouTube (component)</div>
+          <div class="mapping-item component">M - Comments (component)</div>
+        </div>
+        <p style="margin: 8px 0 0 0; font-size: 10px; color: #666;">
+          Blue = File naming, Red = Component flags (mark with "x")
+        </p>
+      </div>
+      
+      <div class="setup-section">
+        <h3>📝 Component Setup Steps</h3>
+        <ol>
+          <li><strong>Copy these components to your file:</strong>
+            <ul style="margin: 4px 0; font-size: 11px;">
+              <li>Email - Template</li>
+              <li>Push - Template</li>
+              <li>Ring - Template</li>
+              <li>Ring Message Hub - Template</li>
+              <li>Uber Interstitial - Template</li>
+              <li>Landing Page - Template</li>
+              <li>Meta - Template</li>
+              <li>YouTube - Template</li>
+              <li>Comments - Template</li>
+            </ul>
+          </li>
+          <li><strong>Click "Validate Components"</strong> to verify</li>
+          <li><strong>All should show as found ✅</strong></li>
+        </ol>
+      </div>
+      
+      <div class="setup-section">
+        <h3>📊 Expected Sheet Structure</h3>
+        <div style="font-size: 10px; font-family: monospace; background: white; padding: 8px; border-radius: 4px; overflow-x: auto;">
+| A      | B       | C         | D     | E | F | G | H | I | J | K | L | M |<br>
+| Acc    | Trigger | Key Msg   | Dates | E | P | R | H | U | L | M | Y | C |<br>
+| Non    | Announce| Join...   | May   | x | x |   | x |   | x |   |   | x |<br>
+| Linked | Remind  | Don't...  | Live  |   | x | x |   | x |   | x | x |   |
+        </div>
+        <p style="font-size: 11px; color: #666; margin: 8px 0 0 0;">
+          File names now: "Non - Announce - Join... - May"<br>
+          Components: Email, Push, Ring Message Hub, Landing Page, Comments
+        </p>
+      </div>
+      
+      <div class="setup-section">
+        <h3>🎨 Template Output</h3>
+        <ul style="font-size: 11px; margin: 0; padding-left: 16px;">
+          <li><strong>One organized template page</strong> created</li>
+          <li><strong>Each row becomes a section</strong> with file name as title</li>
+          <li><strong>Components laid out horizontally</strong> within each section</li>
+          <li><strong>Clear separation</strong> between sections</li>
+          <li><strong>Instructions and summary</strong> at the bottom</li>
+        </ul>
+      </div>
+      
+      <div class="setup-section">
+        <h3>🚨 Troubleshooting</h3>
+        <ul style="font-size: 11px; margin: 0; padding-left: 16px;">
+          <li><strong>Missing Email component:</strong> Copy Email component to current file</li>
+          <li><strong>Wrong file naming:</strong> Now includes Account (Column A)</li>
+          <li><strong>Components not found:</strong> Check names match expected patterns</li>
+          <li><strong>Template not created:</strong> Check console for errors (F12)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include SheetJS for Excel parsing -->
+  <script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    var isProcessing = false;
+    var componentsValidated = false;
+    var excelData = null;
+    
+    onmessage = function(event) {
+      var msg = event.data.pluginMessage;
+      
+      if (msg.type === 'ready') {
+        console.log('Plugin ready');
+      } else if (msg.type === 'status') {
+        showStatus(msg.message, 'info');
+      } else if (msg.type === 'success') {
+        showStatus(msg.message, 'success');
+        setProcessing(false);
+      } else if (msg.type === 'error') {
+        showStatus(msg.message, 'error');
+        setProcessing(false);
+      } else if (msg.type === 'warning') {
+        showStatus(msg.message, 'warning');
+      } else if (msg.type === 'component-validation') {
+        handleComponentValidation(msg.found, msg.missing);
+      } else if (msg.type === 'master-template-found') {
+        handleMasterTemplateFound(msg.found, msg.page);
+      }
+    };
+    
+    function switchTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab').forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-content').forEach(function(content) {
+        content.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabName + '-tab').classList.add('active');
+      event.target.classList.add('active');
+    }
+    
+    function validateInputs() {
+      var hasFile = excelData !== null;
+      var isValid = hasFile && componentsValidated;
+      
+      document.getElementById('generateBtn').disabled = !isValid;
+    }
+    
+    function handleFileSelect(event) {
+      var file = event.target.files[0];
+      if (!file) {
+        excelData = null;
+        document.getElementById('fileInfo').style.display = 'none';
+        validateInputs();
+        return;
+      }
+      
+      if (!file.name.endsWith('.xlsx') && !file.name.endsWith('.xls')) {
+        showStatus('Please select an Excel file (.xlsx or .xls)', 'error');
+        return;
+      }
+      
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          var data = new Uint8Array(e.target.result);
+          var workbook = XLSX.read(data, {type: 'array'});
+          
+          // Get the first worksheet
+          var firstSheetName = workbook.SheetNames[0];
+          var worksheet = workbook.Sheets[firstSheetName];
+          
+          // Convert to array of arrays
+          excelData = XLSX.utils.sheet_to_json(worksheet, {header: 1});
+          
+          // Show file info
+          var fileInfo = document.getElementById('fileInfo');
+          var fileDetails = document.getElementById('fileDetails');
+          fileDetails.textContent = '✅ File loaded: ' + file.name + ' (' + excelData.length + ' rows)';
+          fileInfo.style.display = 'block';
+          
+          showStatus('Excel file loaded successfully!', 'success');
+          validateInputs();
+          
+        } catch (error) {
+          showStatus('Error reading Excel file: ' + error.message, 'error');
+          excelData = null;
+          validateInputs();
+        }
+      };
+      
+      reader.readAsArrayBuffer(file);
+    }
+    
+    function validateComponents() {
+      parent.postMessage({
+        pluginMessage: { type: 'validate-components' }
+      }, '*');
+    }
+    
+    function handleComponentValidation(found, missing) {
+      var validationDiv = document.getElementById('componentValidation');
+      var foundDiv = document.getElementById('foundComponents');
+      var missingDiv = document.getElementById('missingComponents');
+      var foundList = document.getElementById('foundList');
+      var missingList = document.getElementById('missingList');
+      
+      // Clear previous results
+      foundList.innerHTML = '';
+      missingList.innerHTML = '';
+      
+      // Show validation section
+      validationDiv.style.display = 'block';
+      
+      // Handle found components
+      if (found.length > 0) {
+        foundDiv.style.display = 'block';
+        found.forEach(function(comp) {
+          var li = document.createElement('li');
+          li.textContent = comp;
+          foundList.appendChild(li);
+        });
+      } else {
+        foundDiv.style.display = 'none';
+      }
+      
+      // Handle missing components
+      if (missing.length > 0) {
+        missingDiv.style.display = 'block';
+        componentsValidated = false;
+        missing.forEach(function(comp) {
+          var li = document.createElement('li');
+          li.textContent = comp;
+          missingList.appendChild(li);
+        });
+        showStatus('Missing ' + missing.length + ' components. Please copy them to your file.', 'warning');
+      } else {
+        missingDiv.style.display = 'none';
+        componentsValidated = true;
+        showStatus('✅ All components found! Ready to generate template.', 'success');
+      }
+      
+      validateInputs();
+    }
+    
+    function testConnection() {
+      // No longer needed for Excel version
+      showStatus('Excel version doesn\'t require connection testing. File is loaded locally.', 'info');
+    }
+    
+    function startGeneration() {
+      if (!componentsValidated) {
+        showStatus('Please validate components first!', 'error');
+        return;
+      }
+      
+      if (!excelData) {
+        showStatus('Please upload an Excel file first!', 'error');
+        return;
+      }
+      
+      if (!confirm('This will create separate pages (one per row) in your current Figma file. Continue?')) {
+        return;
+      }
+      
+      setProcessing(true);
+      
+      parent.postMessage({
+        pluginMessage: {
+          type: 'start-generation',
+          excelData: excelData
+        }
+      }, '*');
+    }
+    
+    function cancel() {
+      parent.postMessage({
+        pluginMessage: { type: 'cancel' }
+      }, '*');
+    }
+    
+    function setProcessing(processing) {
+      isProcessing = processing;
+      var generateBtn = document.getElementById('generateBtn');
+      var loading = document.getElementById('loading');
+      
+      if (processing) {
+        generateBtn.disabled = true;
+        loading.style.display = 'block';
+      } else {
+        validateInputs();
+        loading.style.display = 'none';
+      }
+    }
+    
+    function showStatus(message, type) {
+      var status = document.getElementById('status');
+      status.textContent = message;
+      status.className = 'status ' + type;
+      status.style.display = 'block';
+      
+      if (type === 'success') {
+        setTimeout(function() {
+          status.style.display = 'none';
+        }, 7000);
+      }
+    }
+    
+    function deleteMasterTemplate() {
+      // First, check if MASTER TEMPLATES page exists
+      parent.postMessage({
+        pluginMessage: { type: 'find-master-template' }
+      }, '*');
+    }
+    
+    function handleMasterTemplateFound(found, page) {
+      if (!found) {
+        showStatus('"MASTER TEMPLATES" page not found.', 'info');
+        return;
+      }
+      
+      // Build confirmation message
+      var confirmMessage = 'Delete the "' + page.name + '" page?\n\nThis page contains your source template components. Make sure you have already generated all the pages you need.\n\nThis action cannot be undone.';
+      
+      // Show confirmation dialog
+      if (confirm(confirmMessage)) {
+        showStatus('Deleting "' + page.name + '" page...', 'info');
+        parent.postMessage({
+          pluginMessage: { type: 'delete-master-template' }
+        }, '*');
+      } else {
+        showStatus('Deletion cancelled.', 'info');
+      }
+    }
+    
+    // Initialize on load
+    window.onload = function() {
+      validateInputs(); // Enable buttons if fields are pre-filled
+    };
+  </script>
+</body>
+</html>
